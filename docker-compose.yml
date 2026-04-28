@@ -6,9 +6,11 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: prueba
+      MYSQL_USER: alumno
+      MYSQL_PASSWORD: alumno
     volumes:
       - datos_mysql:/var/lib/mysql
-
+  
   adminer:
     image: adminer
     ports:
@@ -19,6 +21,11 @@ services:
     working_dir: /app
     volumes:
       - ./backend:/app
+    environment:
+      DB_HOST: db
+      DB_USER: alumno
+      DB_PASSWORD: alumno
+      DB_NAME: prueba
     command: "node app.js"
     ports:
       - "3000:3000"
